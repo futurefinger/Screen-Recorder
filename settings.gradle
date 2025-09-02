@@ -1,5 +1,19 @@
-include ':app'
-include ':domain'
-include ':android'
-include ':effects'
-include ':samples'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }   // 👈 Add this
+    }
+}
+
+rootProject.name = "ScreenRecorder"
+include(":app")

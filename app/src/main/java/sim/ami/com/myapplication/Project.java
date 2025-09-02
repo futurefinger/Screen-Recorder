@@ -3,24 +3,21 @@ package sim.ami.com.myapplication;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
-import android.os.Parcelable;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
-import android.view.KeyEvent;
-import android.widget.Toast;
 
-public class Project extends Activity{
+public class Project extends Activity {
 
     private MediaProjectionManager mediaProjectionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mediaProjectionManager = (MediaProjectionManager) getSystemService
-                (Context.MEDIA_PROJECTION_SERVICE);
-        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(),88);
 
+        mediaProjectionManager = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+
+        // Request screen capture permission
+        startActivityForResult(mediaProjectionManager.createScreenCaptureIntent(), 88);
     }
 
     @Override
@@ -42,13 +39,12 @@ public class Project extends Activity{
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if(requestCode == 88){
-           // Intent intent = new Intent(this,ChatHeadService.class);
-            if(resultCode == RESULT_OK){
+
+        if (requestCode == 88) {
+            if (resultCode == RESULT_OK) {
                 startService(ChatHeadService.newIntent(this, resultCode, data));
             }
-            Project.this.finish();
+            finish();
         }
     }
-
 }

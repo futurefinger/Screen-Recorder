@@ -2,12 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/ScreenRecorder_1.5.iml" filepath="$PROJECT_DIR$/ScreenRecorder_1.5.iml" />
-      <module fileurl="file://$PROJECT_DIR$/android/android.iml" filepath="$PROJECT_DIR$/android/android.iml" />
-      <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
-      <module fileurl="file://$PROJECT_DIR$/domain/domain.iml" filepath="$PROJECT_DIR$/domain/domain.iml" />
-      <module fileurl="file://$PROJECT_DIR$/effects/effects.iml" filepath="$PROJECT_DIR$/effects/effects.iml" />
-      <module fileurl="file://$PROJECT_DIR$/samples/samples.iml" filepath="$PROJECT_DIR$/samples/samples.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/ScreenRecorder.iml" filepath="$PROJECT_DIR$/.idea/modules/ScreenRecorder.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/ScreenRecorder.app.unitTest.iml" />
     </modules>
   </component>
 </project>

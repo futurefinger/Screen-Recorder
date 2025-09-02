@@ -1,12 +1,18 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme.NoActionBar">
+    <!-- NoActionBar theme with transparent status bar -->
+    <style name="AppTheme.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+
+        <!-- Status bar customization -->
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
+
+        <!-- Optional divider customizations -->
         <item name="android:divider">#000000</item>
         <item name="android:dividerHeight">1px</item>
         <item name="android:showDividers">beginning</item>
     </style>
+
 </resources>

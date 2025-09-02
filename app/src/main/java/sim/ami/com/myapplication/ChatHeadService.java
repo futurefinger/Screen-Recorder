@@ -1,5 +1,13 @@
 package sim.ami.com.myapplication;
 
+import sim.ami.com.myapplication.Constant;
+import sim.ami.com.myapplication.R;
+
+
+
+import com.squareup.seismic.ShakeDetector;
+
+
 import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.Context;
@@ -143,12 +151,19 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
     private boolean isPrepareRecorderSuccess = false;
 
     public static Intent newIntent(Context context, int resultCode, Intent data) {
+        // Create an explicit intent for ChatHeadService
         Intent intent = new Intent(context, ChatHeadService.class);
+
+        // Pass MediaProjection resultCode and data
         intent.putExtra(EXTRA_RESULT_CODE, resultCode);
         intent.putExtra(EXTRA_DATA, data);
+
+        // Command for the service (e.g., to start recording)
         intent.putExtra(Constant.COMMAND, Constant.CMD_START_RECORD);
+
         return intent;
     }
+
 
     @Override
     public void onCreate() {
@@ -174,7 +189,7 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
         final WindowManager.LayoutParams params =
                 new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT,
                         WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.TYPE_PHONE,
+                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                         262184,
                         PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | gravityEndLocaleHack();
@@ -210,7 +225,7 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
         final WindowManager.LayoutParams params =
                 new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT,
                         WindowManager.LayoutParams.WRAP_CONTENT,
-                        WindowManager.LayoutParams.TYPE_PHONE,
+                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                         262184,
                         PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.CENTER;
@@ -246,7 +261,7 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
         }
         final WindowManager.LayoutParams params =
                 new WindowManager.LayoutParams(MAGIC_BT_WIDTH, MAGIC_BT_HEIGHT,
-                        WindowManager.LayoutParams.TYPE_PHONE,
+                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                         262184,
                         PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | gravityEndLocaleHack();
@@ -298,7 +313,7 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
         paramsCam = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.TYPE_PHONE,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 262184,
                 PixelFormat.TRANSLUCENT);
 
@@ -408,7 +423,7 @@ public class ChatHeadService extends Service implements ShakeDetector.Listener {
         params = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.TYPE_PHONE,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 262184,
                 PixelFormat.TRANSLUCENT);
 
